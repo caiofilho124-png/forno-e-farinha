@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Forno & Farinha — Pizzaria artesanal com fermentação natural de 48h, assada no forno a lenha. Confira sabores, preços, fotos e todos os ingredientes." />
+  <title>Forno &amp; Farinha — Pizzaria Artesanal</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --bg-alt: #F2EBE0;
+      --card-bg: #FFFFFF;
+      --ink: #1F1814;
+      --ink-muted: #64574E;
+      --line: #E4DACB;
+      --accent: #B43E24;
+      --accent-hover: #96321B;
+      --accent-soft: #F9EAE5;
+      --olive: #3F5D3A;
+      --olive-soft: #E9F0E7;
+      --amber: #B0761E;
+      --amber-soft: #FAF0DC;
+      --shadow-card: 0 2px 14px rgba(31, 24, 20, 0.05);
+      --shadow-hover: 0 12px 30px rgba(31, 24, 20, 0.11);
+    }
+
+    html.dark-theme {
+      --bg: #14100D;
+      --bg-alt: #1C1612;
+      --card-bg: #221B16;
+      --ink: #F5EFE6;
+      --ink-muted: #B6A79A;
+      --line: #342921;
+      --accent: #D65A3E;
+      --accent-hover: #E36B4F;
+      --accent-soft: #3B2019;
+      --olive: #84B07A;
+      --olive-soft: #212E1F;
+      --amber: #E5AD4F;
+      --amber-soft: #362814;
+      --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-serif-display {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .surface-alt {
+      background-color: var(--bg-alt);
+    }
+
+    .surface-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+    }
+
+    .pizza-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+    }
+
+    .pizza-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+    }
+
+    .pizza-card:hover .pizza-img {
+      transform: scale(1.045);
+    }
+
+    .pizza-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .border-hairline {
+      border-color: var(--line);
+    }
+
+    .text-muted {
+      color: var(--ink-muted);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-accent:active {
+      transform: scale(0.98);
+    }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      background-color: var(--card-bg);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink-muted);
+    }
+
+    .tab-btn.active {
+      background-color: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .size-btn {
+      color: var(--ink-muted);
+      transition: all 0.18s ease;
+    }
+
+    .size-btn.active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(180, 62, 36, 0.25);
+    }
+
+    .tag-olive {
+      background-color: var(--olive-soft);
+      color: var(--olive);
+    }
+
+    .tag-accent {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-amber {
+      background-color: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .backdrop-blur-nav {
+      background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .modal-enter {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .drawer-enter {
+      animation: drawerSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawerSlideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    input:focus, select:focus, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .ingredient-chip {
+      border: 1px solid var(--line);
+      background-color: var(--bg-alt);
+      color: var(--ink);
+    }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2.5px;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Hero parallax image */
+    #hero-bg-img {
+      will-change: transform;
+      transform: scale(1.06) translateY(0px);
+    }
+
+    /* Scroll-reveal animations */
+    .reveal,
+    .reveal-card,
+    .reveal-name,
+    .reveal-img,
+    .reveal-left {
+      will-change: opacity, transform;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                  transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-24px);
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                  transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+    }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                  box-shadow 0.28s ease,
+                  border-color 0.25s ease;
+    }
+
+    .reveal-img {
+      opacity: 0;
+      clip-path: inset(8% 0 0 0 round 0.75rem);
+      transform: scale(1.04) translateY(14px);
+      transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                  clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+    }
+
+    .reveal-name {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+    }
+
+    .reveal.is-visible,
+    .reveal-left.is-visible,
+    .reveal-card.is-visible,
+    .reveal-name.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .reveal-img.is-visible {
+      opacity: 1;
+      clip-path: inset(0 0 0 0 round 0);
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+
+    /* Preserve crisp card hover lift after reveal completes */
+    .pizza-card.reveal-card.is-visible:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .reveal-left,
+      .reveal-card,
+      .reveal-name,
+      .reveal-img {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+      }
+      #hero-bg-img {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-hairline backdrop-blur-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#topo" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-full flex items-center justify-center btn-accent shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3C9.5 7 6 9.6 6 14a6 6 0 0 0 12 0c0-2.5-1.2-4.6-2.8-6.4-.3 1.4-1.2 2.4-2.3 2.7.5-2.6-.1-5.2-.9-7.3Z"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="font-serif-display text-lg font-bold tracking-tight block">Forno &amp; Farinha</span>
+          <span class="text-xs text-muted block -mt-0.5">Pizzaria Artesanal</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#cardapio" class="hover:text-[var(--ink)] transition-colors">Cardápio</a>
+        <a href="#destaque" class="hover:text-[var(--ink)] transition-colors">Destaque do Forno</a>
+        <a href="#ingredientes" class="hover:text-[var(--ink)] transition-colors">Ingredientes</a>
+        <a href="#sobre" class="hover:text-[var(--ink)] transition-colors">Horários &amp; Endereço</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-[var(--ink)] hover:border-[var(--ink-muted)] transition-colors"
+          aria-label="Alternar tema claro e escuro"
+          title="Alternar tema"
+        >
+          <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <button
+          id="open-cart-btn"
+          type="button"
+          class="btn-accent h-9 px-3.5 sm:px-4 rounded-full text-sm font-semibold flex items-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="hidden sm:inline">Pedido</span>
+          <span id="cart-count" class="bg-white text-[#96321B] text-xs font-bold min-w-[1.25rem] h-5 px-1.5 rounded-full inline-flex items-center justify-center tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="topo" class="flex-1">
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-[#16100C] text-[#FAF6F0]">
+      <img
+        id="hero-bg-img"
+        src="images/hero.jpg"
+        alt="Pizza artesanal Margherita recém-saída do forno a lenha na pá de madeira"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+      />
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(92deg, rgba(19, 13, 10, 0.94) 0%, rgba(19, 13, 10, 0.78) 44%, rgba(19, 13, 10, 0.18) 100%);"
+      ></div>
+      <div
+        class="absolute inset-0 md:hidden"
+        style="background: linear-gradient(180deg, rgba(19, 13, 10, 0.75) 0%, rgba(19, 13, 10, 0.88) 100%);"
+      ></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-28">
+        <div class="max-w-xl">
+          <p class="reveal text-xs uppercase tracking-[0.2em] text-[#E6B980] font-semibold mb-4" style="--delay: 40ms;">
+            Tradição Napolitana • São Paulo
+          </p>
+          <h1 class="reveal-left font-serif-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] tracking-tight mb-5" style="--delay: 120ms;">
+            Massa de 48 horas,<br />assada na lenha.
+          </h1>
+          <p class="reveal text-base sm:text-lg text-[#E6DDD1] leading-relaxed mb-8 max-w-lg" style="--delay: 220ms;">
+            Farinha italiana tipo 00, tomate San Marzano, queijos selecionados e ingredientes frescos com transparência total em cada fatia.
+          </p>
+
+          <div class="reveal flex flex-wrap items-center gap-3" style="--delay: 300ms;">
+            <a
+              href="#cardapio"
+              class="btn-accent px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+            >
+              Ver cardápio completo
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a
+              href="#ingredientes"
+              class="px-5 py-3 rounded-full text-sm font-semibold border border-[#FAF6F0]/35 text-[#FAF6F0] hover:bg-[#FAF6F0]/10 transition-colors"
+            >
+              Nossos ingredientes
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-12 sm:mt-16 pt-6 border-t border-[#FAF6F0]/20 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-2xl text-sm">
+          <div class="reveal" style="--delay: 340ms;">
+            <p class="font-serif-display text-xl sm:text-2xl font-bold tabular-nums text-[#FAF6F0]">48h</p>
+            <p class="text-[#D4C7B8] text-xs mt-0.5">Fermentação natural a frio</p>
+          </div>
+          <div class="reveal" style="--delay: 420ms;">
+            <p class="font-serif-display text-xl sm:text-2xl font-bold tabular-nums text-[#FAF6F0]">450°C</p>
+            <p class="text-[#D4C7B8] text-xs mt-0.5">Assada em 90 segundos na lenha</p>
+          </div>
+          <div class="reveal col-span-2 sm:col-span-1" style="--delay: 500ms;">
+            <p class="font-serif-display text-xl sm:text-2xl font-bold tabular-nums text-[#FAF6F0]">7 sabores</p>
+            <p class="text-[#D4C7B8] text-xs mt-0.5">A partir de R$ 44,90 (Broto)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Pizza Spotlight -->
+    <section id="destaque" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16">
+      <div class="flex items-end justify-between gap-4 mb-5 reveal-left">
+        <div>
+          <p class="text-xs uppercase tracking-[0.16em] font-semibold text-[var(--accent)]">Destaque do Forno</p>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold mt-1">Escolha do Pizzaiolo</h2>
+        </div>
+      </div>
+
+      <article id="featured-card" class="surface-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <!-- Rendered by JS so size prices & actions stay synchronized -->
+      </article>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="cardapio" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-7">
+        <div class="reveal-left">
+          <p class="text-xs uppercase tracking-[0.16em] font-semibold text-[var(--accent)]">Cardápio Artesanal</p>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mt-1">Sabores, preços e ingredientes</h2>
+          <p class="text-sm text-muted mt-1.5">
+            Selecione o tamanho para atualizar os valores de todas as pizzas. Clique em qualquer sabor para ver a ficha completa de ingredientes e valores nutricionais.
+          </p>
+        </div>
+
+        <!-- Global Size Selector -->
+        <div class="shrink-0 reveal" style="--delay: 120ms;">
+          <p class="text-xs text-muted font-medium mb-1.5">Tamanho da pizza</p>
+          <div id="global-size-selector" class="inline-flex items-center p-1 rounded-full surface-alt border border-hairline overflow-x-auto max-w-full no-scrollbar">
+            <!-- JS populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs & Search -->
+      <div class="reveal flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 mb-8 border-b border-hairline" style="--delay: 80ms;">
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
+          <!-- JS populated -->
+        </div>
+
+        <div class="relative w-full sm:w-72 shrink-0">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar sabor ou ingrediente..."
+            aria-label="Buscar pizza por nome ou ingrediente"
+            class="w-full h-10 pl-10 pr-4 rounded-full border border-hairline bg-[var(--card-bg)] text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+          />
+        </div>
+      </div>
+
+      <!-- Active Grid Header info -->
+      <div id="grid-status" class="flex items-center justify-between text-xs text-muted mb-5"></div>
+
+      <!-- Pizza Cards Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JS populated -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden text-center py-16 px-4 surface-card rounded-2xl">
+        <p class="font-serif-display text-xl font-bold mb-2">Nenhuma pizza encontrada</p>
+        <p class="text-sm text-muted mb-5">Não encontramos sabores com esse termo ou ingrediente. Que tal limpar os filtros?</p>
+        <button id="clear-filters-btn" type="button" class="btn-accent px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
+          Mostrar todos os sabores
+        </button>
+      </div>
+
+      <!-- Size Reference Strip -->
+      <div class="mt-10 pt-6 border-t border-hairline grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+        <div class="reveal flex items-center gap-3" style="--delay: 0ms;">
+          <span class="w-8 h-8 rounded-full surface-alt border border-hairline flex items-center justify-center font-bold tabular-nums shrink-0">P</span>
+          <div>
+            <p class="font-semibold text-[var(--ink)]">Broto · 25 cm</p>
+            <p class="text-muted">4 fatias · serve 1 pessoa</p>
+          </div>
+        </div>
+        <div class="reveal flex items-center gap-3" style="--delay: 80ms;">
+          <span class="w-8 h-8 rounded-full surface-alt border border-hairline flex items-center justify-center font-bold tabular-nums shrink-0">M</span>
+          <div>
+            <p class="font-semibold text-[var(--ink)]">Média · 30 cm</p>
+            <p class="text-muted">6 fatias · serve 2 pessoas</p>
+          </div>
+        </div>
+        <div class="reveal flex items-center gap-3" style="--delay: 160ms;">
+          <span class="w-8 h-8 rounded-full surface-alt border border-hairline flex items-center justify-center font-bold tabular-nums shrink-0">G</span>
+          <div>
+            <p class="font-semibold text-[var(--ink)]">Grande · 35 cm</p>
+            <p class="text-muted">8 fatias · serve 3–4 pessoas</p>
+          </div>
+        </div>
+        <div class="reveal flex items-center gap-3" style="--delay: 240ms;">
+          <span class="w-8 h-8 rounded-full surface-alt border border-hairline flex items-center justify-center font-bold tabular-nums shrink-0">F</span>
+          <div>
+            <p class="font-semibold text-[var(--ink)]">Família · 40 cm</p>
+            <p class="text-muted">10 fatias · serve 4–5 pessoas</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ingredients Transparency Band -->
+    <section id="ingredientes" class="surface-alt border-y border-hairline py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-xl mb-10 reveal-left">
+          <p class="text-xs uppercase tracking-[0.16em] font-semibold text-[var(--accent)]">Origem &amp; Qualidade</p>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold mt-1">O que vai em cada pizza</h2>
+          <p class="text-sm text-muted mt-2">
+            Não usamos pré-assados, molhos industrializados nem óleos compostos. Cada ingrediente é selecionado pelo frescor e procedência.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="reveal border-t-2 border-[var(--accent)] pt-5" style="--delay: 0ms;">
+            <h3 class="font-serif-display text-xl font-bold mb-2">Massa viva de 48 horas</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Farinha italiana tipo 00 de força média, água filtrada, sal marinho integral e fermento natural (levain). Descansa em câmara fria por 48h para ficar leve, aerada e de fácil digestão.
+            </p>
+          </div>
+          <div class="reveal border-t-2 border-[var(--accent)] pt-5" style="--delay: 120ms;">
+            <h3 class="font-serif-display text-xl font-bold mb-2">Molho de tomate cru</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Tomates San Marzano pelados amassados à mão no dia, com apenas um fio de azeite extravirgem e pitada de sal. Cozinha diretamente no forno a lenha, preservando acidez doce e aroma fresco.
+            </p>
+          </div>
+          <div class="reveal border-t-2 border-[var(--accent)] pt-5" style="--delay: 240ms;">
+            <h3 class="font-serif-display text-xl font-bold mb-2">Queijos &amp; curados artesanais</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Muçarela de búfala fresca fior di latte, parmesão curado por 18 meses, Catupiry® original e embutidos fatiados horas antes da abertura. Ervas como manjericão e tomilho chegam frescas diariamente.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer / Info -->
+    <footer id="sobre" class="bg-[var(--card-bg)] border-t border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+        <div class="reveal" style="--delay: 0ms;">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center btn-accent shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C9.5 7 6 9.6 6 14a6 6 0 0 0 12 0c0-2.5-1.2-4.6-2.8-6.4-.3 1.4-1.2 2.4-2.3 2.7.5-2.6-.1-5.2-.9-7.3Z"/></svg>
+            </span>
+            <span class="font-serif-display text-lg font-bold">Forno &amp; Farinha</span>
+          </div>
+          <p class="text-muted leading-relaxed">
+            Pizzaria artesanal de bairro com forno a lenha de tijolos refratários e ingredientes com procedência declarada.
+          </p>
+        </div>
+
+        <div class="reveal" style="--delay: 90ms;">
+          <h4 class="font-semibold mb-3">Endereço</h4>
+          <p class="text-muted leading-relaxed">
+            Rua dos Pinheiros, 1428<br />
+            Pinheiros, São Paulo — SP<br />
+            CEP 05422-002
+          </p>
+        </div>
+
+        <div class="reveal" style="--delay: 180ms;">
+          <h4 class="font-semibold mb-3">Horário de Funcionamento</h4>
+          <p class="text-muted leading-relaxed">
+            Terça a Quinta: 18h às 23h<br />
+            Sexta e Sábado: 18h às 00h<br />
+            Domingo: 17h30 às 22h30
+          </p>
+        </div>
+
+        <div class="reveal" style="--delay: 270ms;">
+          <h4 class="font-semibold mb-3">Pedidos &amp; Entrega</h4>
+          <p class="text-muted leading-relaxed">
+            Telefone / WhatsApp: (11) 3085-4420<br />
+            Entrega grátis acima de R$ 120,00<br />
+            Pix, Crédito, Débito e Vale-Refeição
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-hairline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+          <p>© 2026 Forno &amp; Farinha Pizzaria Artesanal. Todos os direitos reservados.</p>
+          <p>Alergênicos: todas as massas contêm glúten. Consulte detalhes em cada sabor.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Pizza Detail & Ingredients Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="detail-modal-card" class="modal-enter relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--card-bg)] border border-hairline shadow-2xl">
+      <button
+        id="close-modal-btn"
+        type="button"
+        aria-label="Fechar detalhes da pizza"
+        class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center cursor-pointer transition-colors"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Seu pedido">
+    <div class="drawer-enter w-full max-w-md h-full bg-[var(--card-bg)] border-l border-hairline flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-hairline flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-display text-xl font-bold">Seu Pedido</h3>
+          <p id="cart-subtitle" class="text-xs text-muted">0 itens adicionados</p>
+        </div>
+        <button
+          id="close-cart-btn"
+          type="button"
+          aria-label="Fechar carrinho"
+          class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-[var(--ink)] cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+        <!-- JS populated -->
+      </div>
+
+      <div id="cart-footer" class="border-t border-hairline px-5 py-4 bg-[var(--bg-alt)] space-y-3">
+        <!-- JS populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="px-4 py-2.5 rounded-full bg-[#1F1814] text-[#FAF6F0] text-sm font-medium shadow-xl border border-white/10 flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-[#5DB368]"></span>
+      <span id="toast-text">Adicionado ao pedido</span>
+    </div>
+  </div>
+
+  <script>
+    const SIZES = [
+      { id: 'broto', label: 'Broto', short: 'P', cm: '25 cm', slices: 4 },
+      { id: 'media', label: 'Média', short: 'M', cm: '30 cm', slices: 6 },
+      { id: 'grande', label: 'Grande', short: 'G', cm: '35 cm', slices: 8 },
+      { id: 'familia', label: 'Família', short: 'F', cm: '40 cm', slices: 10 },
+    ];
+
+    const EXTRAS = [
+      { id: 'borda_catupiry', name: 'Borda recheada de Catupiry®', price: 14.0 },
+      { id: 'borda_cheddar', name: 'Borda recheada de Cheddar cremoso', price: 12.0 },
+      { id: 'azeite_trufado', name: 'Fio extra de azeite trufado', price: 8.0 },
+      { id: 'manjericao_extra', name: 'Porção extra de manjericão fresco', price: 4.5 },
+    ];
+
+    const PIZZAS = [
+      {
+        id: 'diavola',
+        name: 'Diavola Pepperoni',
+        flavor: 'Intenso, levemente picante com final adocicado',
+        category: 'picantes',
+        featured: true,
+        badge: 'Destaque do Forno',
+        badgeType: 'accent',
+        tags: ['Picante', 'Especial'],
+        image: 'images/diavola.jpg',
+        prices: { broto: 52.9, media: 69.9, grande: 82.9, familia: 98.9 },
+        summaryIngredients: 'Molho San Marzano, muçarela fior di latte, pepperoni artesanal crocante, pimenta calabresa fresca, mel picante e manjericão.',
+        ingredientBreakdown: {
+          Massa: ['Farinha italiana tipo 00', 'Água filtrada', 'Fermento natural (levain)', 'Sal marinho integral'],
+          Molho: ['Tomate San Marzano pelado', 'Azeite de oliva extravirgem'],
+          Cobertura: ['Muçarela fior di latte', 'Pepperoni artesanal curado', 'Lâminas de pimenta calabresa fresca'],
+          Finalização: ['Fio de mel picante da casa', 'Folhas de manjericão fresco'],
+        },
+        allergens: ['Glúten', 'Lactose', 'Carne suína'],
+        nutritionPerSlice: { kcal: 248, protein: '11g', carbs: '26g', sodium: '540mg' },
+        pairing: 'Cerveja IPA artesanal ou vinho tinto Chianti jovem',
+      },
+      {
+        id: 'margherita',
+        name: 'Margherita Verace',
+        flavor: 'Clássico napolitano, fresco, aromático e equilibrado',
+        category: 'classicas',
+        featured: false,
+        badge: 'Vegetariana',
+        badgeType: 'olive',
+        tags: ['Clássica', 'Vegetariana'],
+        image: 'images/margherita.jpg',
+        prices: { broto: 44.9, media: 58.9, grande: 68.9, familia: 82.9 },
+        summaryIngredients: 'Molho de tomate San Marzano, muçarela de búfala fior di latte, folhas de manjericão fresco, azeite extravirgem e flor de sal.',
+        ingredientBreakdown: {
+          Massa: ['Farinha italiana tipo 00', 'Água filtrada', 'Fermento natural (levain)', 'Sal marinho integral'],
+          Molho: ['Tomate San Marzano pelado', 'Sal marinho'],
+          Cobertura: ['Muçarela de búfala fior di latte'],
+          Finalização: ['Folhas frescas de manjericão', 'Azeite extravirgem prensado a frio', 'Flor de sal'],
+        },
+        allergens: ['Glúten', 'Lactose'],
+        nutritionPerSlice: { kcal: 215, protein: '9g', carbs: '25g', sodium: '390mg' },
+        pairing: 'Vinho rosé seco ou soda italiana de limão siciliano',
+      },
+      {
+        id: 'calabresa',
+        name: 'Calabresa Artesanal',
+        flavor: 'Defumado marcante com doçura suave da cebola roxa',
+        category: 'classicas',
+        featured: false,
+        badge: 'Mais pedida',
+        badgeType: 'amber',
+        tags: ['Clássica'],
+        image: 'images/calabresa.jpg',
+        prices: { broto: 46.9, media: 61.9, grande: 72.9, familia: 86.9 },
+        summaryIngredients: 'Molho de tomate italiano, muçarela, linguiça calabresa defumada fatiada fina, cebola roxa, azeitonas pretas e orégano.',
+        ingredientBreakdown: {
+          Massa: ['Farinha italiana tipo 00', 'Água filtrada', 'Fermento natural (levain)', 'Sal marinho integral'],
+          Molho: ['Tomate italiano pelado', 'Azeite extravirgem'],
+          Cobertura: ['Muçarela especial', 'Linguiça calabresa defumada fatiada fina', 'Cebola roxa em anéis', 'Azeitonas pretas inteiras'],
+          Finalização: ['Orégano seco selecionado'],
+        },
+        allergens: ['Glúten', 'Lactose', 'Carne suína'],
+        nutritionPerSlice: { kcal: 262, protein: '12g', carbs: '27g', sodium: '610mg' },
+        pairing: 'Chopp pilsen gelado ou guaraná artesanal',
+      },
+      {
+        id: 'quatro_queijos',
+        name: 'Quatro Queijos',
+        flavor: 'Extremamente cremosa, encorpada e aromática',
+        category: 'especiais',
+        featured: false,
+        badge: 'Vegetariana',
+        badgeType: 'olive',
+        tags: ['Especial', 'Vegetariana'],
+        image: 'images/quatro_queijos.jpg',
+        prices: { broto: 49.9, media: 66.9, grande: 78.9, familia: 94.9 },
+        summaryIngredients: 'Muçarela, requeijão cremoso artesanal (tipo catupiry), gorgonzola maturado, lascas de parmesão 18 meses, pimenta-do-reino e tomilho.',
+        ingredientBreakdown: {
+          Massa: ['Farinha italiana tipo 00', 'Água filtrada', 'Fermento natural (levain)', 'Sal marinho integral'],
+          Molho: ['Toque leve de tomate italiano pelado'],
+          Cobertura: ['Muçarela especial', 'Requeijão cremoso artesanal', 'Queijo gorgonzola maturado', 'Lascas de parmesão 18 meses'],
+          Finalização: ['Pimenta-do-reino moída na hora', 'Raminho de tomilho fresco'],
+        },
+        allergens: ['Glúten', 'Lactose'],
+        nutritionPerSlice: { kcal: 286, protein: '14g', carbs: '25g', sodium: '580mg' },
+        pairing: 'Vinho branco Chardonnay ou cerveja Weissbier',
+      },
+      {
+        id: 'portuguesa',
+        name: 'Portuguesa Tradicional',
+        flavor: 'Sabor clássico brasileiro, rica, suculenta e reconfortante',
+        category: 'classicas',
+        featured: false,
+        badge: 'Clássica',
+        badgeType: 'amber',
+        tags: ['Clássica'],
+        image: 'images/portuguesa.jpg',
+        prices: { broto: 47.9, media: 63.9, grande: 74.9, familia: 89.9 },
+        summaryIngredients: 'Molho de tomate, muçarela, presunto cozido artesanal, ovos cozidos em quartos, ervilhas frescas, cebola roxa, azeitonas pretas e orégano.',
+        ingredientBreakdown: {
+          Massa: ['Farinha italiana tipo 00', 'Água filtrada', 'Fermento natural (levain)', 'Sal marinho integral'],
+          Molho: ['Tomate italiano pelado', 'Azeite extravirgem'],
+          Cobertura: ['Muçarela derretida', 'Presunto cozido artesanal fatiado', 'Ovos cozidos em quartos', 'Ervilhas frescas', 'Cebola roxa', 'Azeitonas pretas'],
+          Finalização: ['Orégano selecionado', 'Fio de azeite extravirgem'],
+        },
+        allergens: ['Glúten', 'Lactose', 'Ovos', 'Carne suína'],
+        nutritionPerSlice: { kcal: 254, protein: '13g', carbs: '27g', sodium: '560mg' },
+        pairing: 'Cerveja lager suave ou suco natural de uva',
+      },
+      {
+        id: 'frango_catupiry',
+        name: 'Frango com Catupiry',
+        flavor: 'Cremosa e suave com toque defumado e crocante de bacon',
+        category: 'classicas',
+        featured: false,
+        badge: 'Mais pedida',
+        badgeType: 'amber',
+        tags: ['Clássica'],
+        image: 'images/frango_catupiry.jpg',
+        prices: { broto: 48.9, media: 64.9, grande: 76.9, familia: 91.9 },
+        summaryIngredients: 'Molho de tomate, muçarela, peito de frango assado e desfiado temperado com ervas, Catupiry® original, milho verde doce, bacon crocante e tomilho.',
+        ingredientBreakdown: {
+          Massa: ['Farinha italiana tipo 00', 'Água filtrada', 'Fermento natural (levain)', 'Sal marinho integral'],
+          Molho: ['Tomate italiano pelado', 'Ervas finas'],
+          Cobertura: ['Muçarela especial', 'Peito de frango assado e desfiado', 'Catupiry® original gratinado', 'Milho verde doce', 'Bacon artesanal em cubos crocantes'],
+          Finalização: ['Tomilho fresco picado'],
+        },
+        allergens: ['Glúten', 'Lactose', 'Carne suína (bacon)'],
+        nutritionPerSlice: { kcal: 274, protein: '15g', carbs: '26g', sodium: '590mg' },
+        pairing: 'Chopp claro ou refrigerante de cola com limão',
+      },
+      {
+        id: 'funghi',
+        name: 'Funghi Trufado',
+        flavor: 'Terroso, aveludado e sofisticado com aroma de trufa branca',
+        category: 'especiais',
+        featured: false,
+        badge: 'Vegetariana',
+        badgeType: 'olive',
+        tags: ['Especial', 'Vegetariana'],
+        image: 'images/funghi.jpg',
+        prices: { broto: 54.9, media: 72.9, grande: 86.9, familia: 102.9 },
+        summaryIngredients: 'Base branca de muçarela fior di latte, cogumelos frescos assados (portobello, shiitake e paris), lascas de parmesão, tomilho e azeite de trufa branca.',
+        ingredientBreakdown: {
+          Massa: ['Farinha italiana tipo 00', 'Água filtrada', 'Fermento natural (levain)', 'Sal marinho integral'],
+          Molho: ['Base branca de muçarela fior di latte'],
+          Cobertura: ['Cogumelo portobello assado', 'Cogumelo shiitake', 'Cogumelo paris fresco', 'Lascas de parmesão curado'],
+          Finalização: ['Ramos de tomilho fresco', 'Azeite de trufa branca', 'Pimenta-do-reino'],
+        },
+        allergens: ['Glúten', 'Lactose'],
+        nutritionPerSlice: { kcal: 232, protein: '10g', carbs: '25g', sodium: '410mg' },
+        pairing: 'Vinho tinto Pinot Noir leve ou espumante Brut',
+      },
+    ];
+
+    const CATEGORIES = [
+      { id: 'todas', label: 'Todas', count: PIZZAS.length },
+      { id: 'classicas', label: 'Clássicas', count: PIZZAS.filter(p => p.category === 'classicas').length },
+      { id: 'especiais', label: 'Especiais', count: PIZZAS.filter(p => p.category === 'especiais').length },
+      { id: 'vegetarianas', label: 'Vegetarianas', count: PIZZAS.filter(p => p.tags.includes('Vegetariana')).length },
+      { id: 'picantes', label: 'Picantes', count: PIZZAS.filter(p => p.tags.includes('Picante')).length },
+    ];
+
+    const state = {
+      selectedSize: 'grande',
+      activeCategory: 'todas',
+      searchQuery: '',
+      cart: [],
+      modalPizzaId: null,
+      modalSize: 'grande',
+      modalExtras: [],
+      orderPlaced: false,
+      lastOrderCode: '',
+    };
+
+    const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function getSizeObj(sizeId) {
+      return SIZES.find(s => s.id === sizeId) || SIZES[2];
+    }
+
+    function getBadgeClass(type) {
+      if (type === 'olive') return 'tag-olive';
+      if (type === 'amber') return 'tag-amber';
+      return 'tag-accent';
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function renderGlobalSizes() {
+      const container = document.getElementById('global-size-selector');
+      container.innerHTML = SIZES.map(size => `
+        <button
+          type="button"
+          data-size="${size.id}"
+          class="size-btn px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer ${state.selectedSize === size.id ? 'active' : ''}"
+          title="${size.label} (${size.cm}, ${size.slices} fatias)"
+        >
+          ${size.label} <span class="opacity-80 font-normal hidden sm:inline">${size.cm}</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedSize = btn.dataset.size;
+          renderGlobalSizes();
+          renderFeatured();
+          renderMenuGrid();
+        });
+      });
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button
+          type="button"
+          data-cat="${cat.id}"
+          class="tab-btn px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5 ${state.activeCategory === cat.id ? 'active' : ''}"
+        >
+          ${cat.label}
+          <span class="text-xs opacity-70 tabular-nums">${cat.count}</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderMenuGrid();
+        });
+      });
+    }
+
+    function renderFeatured() {
+      const pizza = PIZZAS.find(p => p.featured);
+      const size = getSizeObj(state.selectedSize);
+      const price = pizza.prices[state.selectedSize];
+      const container = document.getElementById('featured-card');
+
+      container.innerHTML = `
+        <div class="lg:col-span-6 relative overflow-hidden min-h-[260px] sm:min-h-[340px] cursor-pointer group reveal-img" style="--delay: 40ms;" data-open-detail="${pizza.id}">
+          <img
+            src="${pizza.image}"
+            alt="Pizza ${pizza.name} — ${pizza.summaryIngredients}"
+            class="w-full h-full object-cover pizza-img group-hover:scale-105"
+          />
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-[#1F1814]/85 text-[#FAF6F0] backdrop-blur-sm">
+            ${pizza.badge}
+          </span>
+        </div>
+
+        <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+          <div>
+            <div class="reveal flex flex-wrap items-center gap-2 mb-3" style="--delay: 120ms;">
+              ${pizza.tags.map(tag => `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${tag === 'Picante' ? 'tag-accent' : 'tag-amber'}">${tag}</span>`).join('')}
+              <span class="text-xs text-muted">${size.label} (${size.cm}) • ${size.slices} fatias</span>
+            </div>
+
+            <h3 class="reveal-name font-serif-display text-2xl sm:text-3xl font-bold tracking-tight" style="--delay: 180ms;">${pizza.name}</h3>
+            <p class="reveal-name text-sm font-medium text-[var(--accent)] mt-1" style="--delay: 240ms;">${pizza.flavor}</p>
+
+            <div class="reveal mt-4 pt-4 border-t border-hairline" style="--delay: 290ms;">
+              <p class="text-xs uppercase tracking-[0.12em] font-semibold text-muted mb-1.5">Ingredientes na pizza</p>
+              <p class="text-sm leading-relaxed text-[var(--ink)]">${pizza.summaryIngredients}</p>
+            </div>
+
+            <p class="reveal text-xs text-muted mt-3" style="--delay: 340ms;">
+              Harmonização: ${pizza.pairing}
+            </p>
+          </div>
+
+          <div class="reveal flex flex-wrap items-end justify-between gap-4 pt-4 border-t border-hairline" style="--delay: 390ms;">
+            <div>
+              <p class="text-xs text-muted">Valor na ${size.label}</p>
+              <p class="font-serif-display text-3xl font-bold tabular-nums leading-none mt-1">${brl.format(price)}</p>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                data-open-detail="${pizza.id}"
+                class="h-10 px-4 rounded-full border border-hairline text-sm font-semibold hover:border-[var(--ink-muted)] transition-colors cursor-pointer"
+              >
+                Ver ficha
+              </button>
+              <button
+                type="button"
+                data-quick-add="${pizza.id}"
+                class="btn-accent h-10 px-5 rounded-full text-sm font-semibold cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-open-detail]').forEach(el => {
+        el.addEventListener('click', () => openDetailModal(el.dataset.openDetail));
+      });
+      container.querySelectorAll('[data-quick-add]').forEach(el => {
+        el.addEventListener('click', () => addToCart(el.dataset.quickAdd, state.selectedSize, []));
+      });
+      observeReveals(container);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function getFilteredPizzas() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return PIZZAS.filter(pizza => {
+        if (state.activeCategory === 'todas' && !q && pizza.featured) {
+          return false; // Avoid duplicating featured spotlight in default view
+        }
+        let catOk = true;
+        if (state.activeCategory === 'classicas') catOk = pizza.category === 'classicas';
+        else if (state.activeCategory === 'especiais') catOk = pizza.category === 'especiais';
+        else if (state.activeCategory === 'vegetarianas') catOk = pizza.tags.includes('Vegetariana');
+        else if (state.activeCategory === 'picantes') catOk = pizza.tags.includes('Picante');
+
+        if (!catOk) return false;
+        if (!q) return true;
+
+        const haystack = [
+          pizza.name,
+          pizza.flavor,
+          pizza.summaryIngredients,
+          ...Object.values(pizza.ingredientBreakdown).flat(),
+          ...pizza.tags,
+        ].join(' ').toLowerCase();
+
+        return haystack.includes(q);
+      });
+    }
+
+    function renderMenuGrid() {
+      const list = getFilteredPizzas();
+      const size = getSizeObj(state.selectedSize);
+      const grid = document.getElementById('menu-grid');
+      const empty = document.getElementById('empty-state');
+      const status = document.getElementById('grid-status');
+      const q = state.searchQuery.trim();
+
+      if (state.activeCategory === 'todas' && !q) {
+        status.innerHTML = `<span>Exibindo <strong>6 sabores</strong> no cardápio abaixo + <strong>1 destaque</strong> acima</span><span class="tabular-nums">Preços para ${size.label} (${size.cm} · ${size.slices} fatias)</span>`;
+      } else {
+        status.innerHTML = `<span><strong>${list.length}</strong> ${list.length === 1 ? 'sabor encontrado' : 'sabores encontrados'}${q ? ` para “${escapeHtml(q)}”` : ''}</span><span class="tabular-nums">Preços para ${size.label} (${size.cm})</span>`;
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map((pizza, idx) => {
+        const price = pizza.prices[state.selectedSize];
+        const colDelay = (idx % 3) * 90;
+        return `
+          <article class="pizza-card reveal-card surface-card rounded-2xl overflow-hidden flex flex-col" style="--delay: ${colDelay}ms;">
+            <div class="relative aspect-[4/3] overflow-hidden cursor-pointer bg-black/5 reveal-img" style="--delay: ${colDelay + 40}ms;" data-open-detail="${pizza.id}">
+              <img
+                src="${pizza.image}"
+                alt="Pizza ${pizza.name}"
+                class="w-full h-full object-cover pizza-img"
+                loading="lazy"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold ${getBadgeClass(pizza.badgeType)} backdrop-blur-sm shadow-sm">
+                ${pizza.badge}
+              </span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="reveal-name font-serif-display text-xl font-bold leading-snug cursor-pointer hover:text-[var(--accent)] transition-colors" style="--delay: ${colDelay + 120}ms;" data-open-detail="${pizza.id}">
+                      ${pizza.name}
+                    </h3>
+                    <p class="reveal-name text-xs font-medium text-[var(--accent)] mt-0.5" style="--delay: ${colDelay + 170}ms;">${pizza.flavor}</p>
+                  </div>
+                </div>
+
+                <div class="reveal mt-3 pt-3 border-t border-hairline" style="--delay: ${colDelay + 210}ms;">
+                  <p class="text-xs font-semibold text-muted uppercase tracking-[0.08em] mb-1">Ingredientes</p>
+                  <p class="text-sm text-[var(--ink)] leading-relaxed">${pizza.summaryIngredients}</p>
+                </div>
+              </div>
+
+              <div class="reveal pt-3 border-t border-hairline" style="--delay: ${colDelay + 250}ms;">
+                <div class="flex items-baseline justify-between mb-3">
+                  <div>
+                    <span class="font-serif-display text-2xl font-bold tabular-nums">${brl.format(price)}</span>
+                    <span class="text-xs text-muted ml-1">/ ${size.label}</span>
+                  </div>
+                  <span class="text-xs text-muted tabular-nums">${size.slices} fatias</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-open-detail="${pizza.id}"
+                    class="h-9 px-3 rounded-full border border-hairline text-xs sm:text-sm font-semibold hover:border-[var(--ink-muted)] transition-colors cursor-pointer"
+                  >
+                    Detalhes
+                  </button>
+                  <button
+                    type="button"
+                    data-quick-add="${pizza.id}"
+                    class="btn-accent h-9 px-3 rounded-full text-xs sm:text-sm font-semibold cursor-pointer inline-flex items-center justify-center gap-1"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                    Adicionar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-detail]').forEach(el => {
+        el.addEventListener('click', () => openDetailModal(el.dataset.openDetail));
+      });
+      grid.querySelectorAll('[data-quick-add]').forEach(el => {
+        el.addEventListener('click', () => addToCart(el.dataset.quickAdd, state.selectedSize, []));
+      });
+      observeReveals(grid);
+    }
+
+    function openDetailModal(pizzaId) {
+      state.modalPizzaId = pizzaId;
+      state.modalSize = state.selectedSize;
+      state.modalExtras = [];
+      renderModalContent();
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderModalContent() {
+      const pizza = PIZZAS.find(p => p.id === state.modalPizzaId);
+      if (!pizza) return;
+
+      const size = getSizeObj(state.modalSize);
+      const extrasTotal = state.modalExtras.reduce((sum, id) => {
+        const extra = EXTRAS.find(e => e.id === id);
+        return sum + (extra ? extra.price : 0);
+      }, 0);
+      const unitTotal = pizza.prices[state.modalSize] + extrasTotal;
+
+      const breakdownHTML = Object.entries(pizza.ingredientBreakdown).map(([group, items]) => `
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.1em] font-semibold text-muted mb-1.5">${group}</h4>
+          <div class="flex flex-wrap gap-1.5">
+            ${items.map(item => `<span class="ingredient-chip text-xs px-2.5 py-1 rounded-full">${item}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `
+        <div class="relative h-56 sm:h-72 overflow-hidden">
+          <img src="${pizza.image}" alt="Pizza ${pizza.name}" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-5 right-5 text-white">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm mb-2">${pizza.badge}</span>
+            <h3 id="modal-title" class="font-serif-display text-2xl sm:text-3xl font-bold leading-tight">${pizza.name}</h3>
+            <p class="text-sm text-white/85 mt-0.5">${pizza.flavor}</p>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- Size picker -->
+          <div>
+            <p class="text-xs uppercase tracking-[0.1em] font-semibold text-muted mb-2.5">Escolha o tamanho</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${SIZES.map(s => `
+                <button
+                  type="button"
+                  data-modal-size="${s.id}"
+                  class="p-2.5 rounded-xl border text-left transition-all cursor-pointer ${state.modalSize === s.id ? 'border-[var(--accent)] bg-[var(--accent-soft)]' : 'border-hairline hover:border-[var(--ink-muted)]'}"
+                >
+                  <div class="text-sm font-bold">${s.label}</div>
+                  <div class="text-xs text-muted">${s.cm} · ${s.slices} fatias</div>
+                  <div class="text-sm font-semibold tabular-nums mt-1 text-[var(--accent)]">${brl.format(pizza.prices[s.id])}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Complete Ingredients Breakdown -->
+          <div class="pt-5 border-t border-hairline space-y-4">
+            <div>
+              <h4 class="font-serif-display text-lg font-bold">Composição &amp; ingredientes</h4>
+              <p class="text-xs text-muted">Lista completa dos ingredientes utilizados no preparo desta pizza.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${breakdownHTML}
+            </div>
+          </div>
+
+          <!-- Allergens & Nutrition -->
+          <div class="pt-5 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-xl surface-alt border border-hairline">
+              <p class="text-xs font-semibold uppercase tracking-[0.08em] text-muted mb-2">Alergênicos</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${pizza.allergens.map(a => `<span class="text-xs font-medium px-2.5 py-0.5 rounded-full tag-accent">${a}</span>`).join('')}
+              </div>
+              <p class="text-xs text-muted mt-2.5">Harmoniza com: ${pizza.pairing}.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl surface-alt border border-hairline">
+              <p class="text-xs font-semibold uppercase tracking-[0.08em] text-muted mb-2">Valores estimados por fatia</p>
+              <div class="grid grid-cols-4 gap-2 text-center">
+                <div>
+                  <p class="text-sm font-bold tabular-nums">${pizza.nutritionPerSlice.kcal}</p>
+                  <p class="text-xs text-muted">kcal</p>
+                </div>
+                <div>
+                  <p class="text-sm font-bold tabular-nums">${pizza.nutritionPerSlice.protein}</p>
+                  <p class="text-xs text-muted">prot.</p>
+                </div>
+                <div>
+                  <p class="text-sm font-bold tabular-nums">${pizza.nutritionPerSlice.carbs}</p>
+                  <p class="text-xs text-muted">carb.</p>
+                </div>
+                <div>
+                  <p class="text-sm font-bold tabular-nums">${pizza.nutritionPerSlice.sodium}</p>
+                  <p class="text-xs text-muted">sódio</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Extras -->
+          <div class="pt-5 border-t border-hairline">
+            <p class="text-xs uppercase tracking-[0.1em] font-semibold text-muted mb-2.5">Adicionais &amp; bordas (opcional)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${EXTRAS.map(extra => {
+                const checked = state.modalExtras.includes(extra.id);
+                return `
+                  <label class="flex items-center justify-between gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${checked ? 'border-[var(--accent)] bg-[var(--accent-soft)]' : 'border-hairline hover:border-[var(--ink-muted)]'}">
+                    <span class="flex items-center gap-2.5 text-sm">
+                      <input type="checkbox" data-extra-id="${extra.id}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-[var(--accent)]" />
+                      <span>${extra.name}</span>
+                    </span>
+                    <span class="text-xs font-semibold tabular-nums text-muted">+${brl.format(extra.price)}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Modal Add CTA -->
+          <div class="pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-muted">Total · ${size.label} (${size.cm})</p>
+              <p class="font-serif-display text-2xl font-bold tabular-nums">${brl.format(unitTotal)}</p>
+            </div>
+            <button
+              id="modal-add-btn"
+              type="button"
+              class="btn-accent h-11 px-7 rounded-full text-sm font-semibold cursor-pointer"
+            >
+              Adicionar ao pedido · ${brl.format(unitTotal)}
+            </button>
+          </div>
+        </div>
+      `;
+
+      body.querySelectorAll('[data-modal-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.modalSize = btn.dataset.modalSize;
+          renderModalContent();
+        });
+      });
+
+      body.querySelectorAll('[data-extra-id]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const id = chk.dataset.extraId;
+          if (chk.checked) {
+            if (!state.modalExtras.includes(id)) state.modalExtras.push(id);
+          } else {
+            state.modalExtras = state.modalExtras.filter(x => x !== id);
+          }
+          renderModalContent();
+        });
+      });
+
+      document.getElementById('modal-add-btn').addEventListener('click', () => {
+        addToCart(pizza.id, state.modalSize, [...state.modalExtras]);
+        closeDetailModal();
+      });
+    }
+
+    function addToCart(pizzaId, sizeId, extraIds) {
+      state.orderPlaced = false;
+      const pizza = PIZZAS.find(p => p.id === pizzaId);
+      const size = getSizeObj(sizeId);
+      const sortedExtras = [...extraIds].sort();
+      const key = `${pizzaId}__${sizeId}__${sortedExtras.join(',')}`;
+
+      const existing = state.cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const extraObjs = sortedExtras.map(id => EXTRAS.find(e => e.id === id)).filter(Boolean);
+        const unitPrice = pizza.prices[sizeId] + extraObjs.reduce((s, e) => s + e.price, 0);
+        state.cart.push({
+          key,
+          pizzaId,
+          name: pizza.name,
+          image: pizza.image,
+          sizeId,
+          sizeLabel: size.label,
+          cm: size.cm,
+          extras: extraObjs,
+          unitPrice,
+          qty: 1,
+        });
+      }
+      updateCartBadge();
+      renderCart();
+      showToast(`${pizza.name} (${size.label}) adicionada!`);
+    }
+
+    function updateCartBadge() {
+      const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-count').textContent = totalItems;
+      document.getElementById('cart-subtitle').textContent = `${totalItems} ${totalItems === 1 ? 'item adicionado' : 'itens adicionados'}`;
+    }
+
+    function openCart() {
+      renderCart();
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById('cart-items');
+      const footerEl = document.getElementById('cart-footer');
+
+      if (state.orderPlaced) {
+        itemsEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-10 px-4">
+            <div class="w-14 h-14 rounded-full tag-olive flex items-center justify-center mb-4">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h4 class="font-serif-display text-2xl font-bold">Pedido enviado!</h4>
+            <p class="text-sm text-muted mt-2 max-w-xs">
+              Esta é uma demonstração interativa. Seu pedido simulado <strong>#${state.lastOrderCode}</strong> entrou na fila do forno a lenha.
+            </p>
+            <p class="text-xs text-muted mt-3">Tempo médio estimado: 35–45 minutos.</p>
+          </div>
+        `;
+        footerEl.innerHTML = `
+          <button id="new-order-btn" type="button" class="w-full h-11 rounded-full btn-accent text-sm font-semibold cursor-pointer">
+            Fazer novo pedido
+          </button>
+        `;
+        document.getElementById('new-order-btn').addEventListener('click', () => {
+          state.orderPlaced = false;
+          closeCart();
+        });
+        return;
+      }
+
+      if (state.cart.length === 0) {
+        itemsEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <svg class="w-10 h-10 text-muted opacity-50 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <p class="font-serif-display text-lg font-bold">Seu pedido está vazio</p>
+            <p class="text-sm text-muted mt-1 max-w-[230px]">Escolha seus sabores favoritos no cardápio para começar.</p>
+          </div>
+        `;
+        footerEl.innerHTML = `
+          <button id="browse-menu-btn" type="button" class="w-full h-10 rounded-full border border-hairline text-sm font-semibold hover:border-[var(--ink-muted)] cursor-pointer">
+            Explorar cardápio
+          </button>
+        `;
+        document.getElementById('browse-menu-btn').addEventListener('click', closeCart);
+        return;
+      }
+
+      itemsEl.innerHTML = state.cart.map(item => `
+        <div class="flex gap-3.5 pb-4 border-b border-hairline">
+          <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-hairline" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-serif-display font-bold text-base leading-snug truncate">${item.name}</h4>
+              <button type="button" data-remove="${item.key}" aria-label="Remover item" class="text-xs text-muted hover:text-[var(--accent)] cursor-pointer shrink-0">Remover</button>
+            </div>
+            <p class="text-xs text-muted mt-0.5">${item.sizeLabel} (${item.cm})</p>
+            ${item.extras.length ? `<p class="text-xs text-[var(--accent)] mt-1 leading-snug">+ ${item.extras.map(e => e.name).join(', ')}</p>` : ''}
+            <div class="flex items-center justify-between mt-3">
+              <div class="inline-flex items-center border border-hairline rounded-full">
+                <button type="button" data-dec="${item.key}" class="w-7 h-7 flex items-center justify-center text-sm font-bold hover:text-[var(--accent)] cursor-pointer" aria-label="Diminuir quantidade">−</button>
+                <span class="w-7 text-center text-xs font-semibold tabular-nums">${item.qty}</span>
+                <button type="button" data-inc="${item.key}" class="w-7 h-7 flex items-center justify-center text-sm font-bold hover:text-[var(--accent)] cursor-pointer" aria-label="Aumentar quantidade">+</button>
+              </div>
+              <span class="text-sm font-bold tabular-nums">${brl.format(item.unitPrice * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      itemsEl.querySelectorAll('[data-inc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.cart.find(i => i.key === btn.dataset.inc);
+          if (item) item.qty += 1;
+          updateCartBadge();
+          renderCart();
+        });
+      });
+      itemsEl.querySelectorAll('[data-dec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.cart.find(i => i.key === btn.dataset.dec);
+          if (item) {
+            item.qty -= 1;
+            if (item.qty <= 0) state.cart = state.cart.filter(i => i.key !== item.key);
+          }
+          updateCartBadge();
+          renderCart();
+        });
+      });
+      itemsEl.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cart = state.cart.filter(i => i.key !== btn.dataset.remove);
+          updateCartBadge();
+          renderCart();
+        });
+      });
+
+      const subtotal = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const freeDeliveryAt = 120;
+      const deliveryFee = subtotal >= freeDeliveryAt ? 0 : 9.9;
+      const total = subtotal + deliveryFee;
+      const missing = Math.max(0, freeDeliveryAt - subtotal);
+
+      footerEl.innerHTML = `
+        <div class="text-xs px-3 py-2 rounded-xl ${deliveryFee === 0 ? 'tag-olive font-medium' : 'bg-[var(--card-bg)] border border-hairline text-muted'}">
+          ${deliveryFee === 0
+            ? 'Você ganhou entrega grátis neste pedido!'
+            : `Faltam <strong class="tabular-nums text-[var(--ink)]">${brl.format(missing)}</strong> para entrega grátis.`
+          }
+        </div>
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-muted">
+            <span>Subtotal</span>
+            <span class="tabular-nums">${brl.format(subtotal)}</span>
+          </div>
+          <div class="flex justify-between text-muted">
+            <span>Taxa de entrega</span>
+            <span class="tabular-nums">${deliveryFee === 0 ? 'Grátis' : brl.format(deliveryFee)}</span>
+          </div>
+          <div class="flex justify-between font-bold text-base pt-2 border-t border-hairline">
+            <span>Total</span>
+            <span class="font-serif-display text-xl tabular-nums">${brl.format(total)}</span>
+          </div>
+        </div>
+        <button id="checkout-btn" type="button" class="w-full h-11 rounded-full btn-accent text-sm font-semibold cursor-pointer">
+          Finalizar pedido (simulação)
+        </button>
+      `;
+
+      document.getElementById('checkout-btn').addEventListener('click', () => {
+        state.lastOrderCode = String(Math.floor(1000 + Math.random() * 9000));
+        state.cart = [];
+        state.orderPlaced = true;
+        updateCartBadge();
+        renderCart();
+      });
+    }
+
+    // Event bindings
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderMenuGrid();
+    });
+
+    document.getElementById('clear-filters-btn').addEventListener('click', () => {
+      state.activeCategory = 'todas';
+      state.searchQuery = '';
+      document.getElementById('search-input').value = '';
+      renderCategoryTabs();
+      renderMenuGrid();
+    });
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeDetailModal);
+    document.getElementById('detail-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'detail-modal') closeDetailModal();
+    });
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    document.getElementById('cart-drawer').addEventListener('click', (e) => {
+      if (e.target.id === 'cart-drawer') closeCart();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        closeCart();
+      }
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark-theme');
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+    });
+
+    // Scroll-reveal engine (IntersectionObserver)
+    const REVEAL_SELECTOR = '.reveal, .reveal-left, .reveal-card, .reveal-name, .reveal-img';
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const revealObserver = (!prefersReducedMotion && 'IntersectionObserver' in window)
+      ? new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            } else {
+              // Reset only when element leaves viewport so scrolling back replays smoothly
+              const rect = entry.boundingClientRect;
+              if (rect.top > window.innerHeight * 0.98 || rect.bottom < -40) {
+                entry.target.classList.remove('is-visible');
+              }
+            }
+          });
+        }, {
+          threshold: 0.08,
+          rootMargin: '0px 0px -36px 0px',
+        })
+      : null;
+
+    function observeReveals(root = document) {
+      const elements = root.querySelectorAll(REVEAL_SELECTOR);
+      if (!revealObserver) {
+        elements.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      elements.forEach(el => {
+        revealObserver.observe(el);
+      });
+      // Immediately reveal items already inside the viewport (e.g. hero or after filtering)
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          elements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < vh * 0.94 && rect.bottom > 0) {
+              el.classList.add('is-visible');
+            }
+          });
+        });
+      });
+    }
+
+    // Scroll progress bar & subtle hero parallax
+    const scrollProgressEl = document.getElementById('scroll-progress');
+    const heroBgImg = document.getElementById('hero-bg-img');
+    let scrollTicking = false;
+
+    function updateScrollEffects() {
+      const scrollTop = window.scrollY || window.pageYOffset || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollProgressEl && docHeight > 0) {
+        const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+        scrollProgressEl.style.width = `${pct.toFixed(2)}%`;
+      }
+      if (heroBgImg && !prefersReducedMotion && scrollTop < 900) {
+        heroBgImg.style.transform = `scale(1.06) translate3d(0, ${(scrollTop * 0.16).toFixed(1)}px, 0)`;
+      }
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
+    }, { passive: true });
+
+    // Initial render
+    renderGlobalSizes();
+    renderCategoryTabs();
+    renderFeatured();
+    renderMenuGrid();
+    updateCartBadge();
+    observeReveals(document);
+    updateScrollEffects();
+  </script>
+</body>
+</html>
